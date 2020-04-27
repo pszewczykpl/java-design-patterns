@@ -27,4 +27,16 @@ public final class ConfigRegistry {
         }
         values.put(key, value);
     }
+
+    public String get(String key, String defaultValue) {
+        return values.getOrDefault(key, defaultValue);
+    }
+
+    public Map<String, String> snapshot() {
+        return Collections.unmodifiableMap(values);
+    }
+
+    public void clear() {
+        values.clear();
+    }
 }
