@@ -17,4 +17,29 @@ public final class EventObserver {
     public interface EventListener {
         void onEvent(String topic, String payload);
     }
+
+    public static final class EventBus {
+        private final Map<String, List<EventListener>> subscribers = new HashMap<>();
+
+        public void subscribe(String topic, EventListener listener) {
+            subscribers.computeIfAbsent(topic, k -> new ArrayList<>()).add(listener);
+        }
+
+        public void unsubscribe(String topic, EventListener listener) {
+            List<EventListener> list = subscribers.get(topic);
+            if (list != null) {
+                list.remove(listener);
+            }
+        }
+
+        public void publish(String topic, String payload) {
+            List<EventListener> list = subscribers.get(topic);
+            if (list == null) {
+                return;
+            }
+            for (EventListener listener : new ArrayList<>(list)) {
+                listener.onEvent(topic, payload);
+            }
+        }
+    }
 }
