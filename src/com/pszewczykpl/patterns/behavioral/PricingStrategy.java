@@ -11,4 +11,11 @@ public final class PricingStrategy {
     public interface DiscountStrategy {
         double apply(double subtotal);
     }
+
+    public static final class NoDiscountStrategy implements DiscountStrategy {
+        @Override
+        public double apply(double subtotal) {
+            return subtotal;
+        }
+    }
 }
