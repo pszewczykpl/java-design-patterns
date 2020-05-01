@@ -53,4 +53,16 @@ public final class SupportChain {
         protected abstract boolean canHandle(SupportTicket ticket);
         protected abstract String process(SupportTicket ticket);
     }
+
+    public static final class BillingHandler extends SupportHandler {
+        @Override
+        protected boolean canHandle(SupportTicket ticket) {
+            return "billing".equalsIgnoreCase(ticket.getCategory()) && ticket.getSeverity() <= 2;
+        }
+
+        @Override
+        protected String process(SupportTicket ticket) {
+            return "BillingTeam resolved: " + ticket.getSummary();
+        }
+    }
 }
