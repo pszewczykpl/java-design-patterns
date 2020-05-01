@@ -31,4 +31,26 @@ public final class SupportChain {
             return summary;
         }
     }
+
+    public abstract static class SupportHandler {
+        private SupportHandler next;
+
+        public SupportHandler linkWith(SupportHandler next) {
+            this.next = next;
+            return next;
+        }
+
+        public final String handle(SupportTicket ticket) {
+            if (canHandle(ticket)) {
+                return process(ticket);
+            }
+            if (next != null) {
+                return next.handle(ticket);
+            }
+            return "UNHANDLED: " + ticket.getSummary();
+        }
+
+        protected abstract boolean canHandle(SupportTicket ticket);
+        protected abstract String process(SupportTicket ticket);
+    }
 }
