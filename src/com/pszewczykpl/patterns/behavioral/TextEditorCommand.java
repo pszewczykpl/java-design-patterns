@@ -15,4 +15,24 @@ public final class TextEditorCommand {
         void execute();
         void undo();
     }
+
+    public static final class TextBuffer {
+        private final StringBuilder content = new StringBuilder();
+
+        public void append(String text) {
+            content.append(text);
+        }
+
+        public String deleteLast(int count) {
+            int actual = Math.min(count, content.length());
+            int start = content.length() - actual;
+            String removed = content.substring(start);
+            content.delete(start, content.length());
+            return removed;
+        }
+
+        public String getText() {
+            return content.toString();
+        }
+    }
 }
