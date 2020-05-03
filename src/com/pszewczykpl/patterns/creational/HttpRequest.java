@@ -25,4 +25,12 @@ public final class HttpRequest {
     public String getMethod() {
         return method;
     }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public Map<String, String> getHeaders() {
+        return headers;
+    }
 }
