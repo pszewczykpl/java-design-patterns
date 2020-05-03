@@ -33,4 +33,12 @@ public final class HttpRequest {
     public Map<String, String> getHeaders() {
         return headers;
     }
+
+    public String getBody() {
+        return body;
+    }
+
+    public int getTimeoutMs() {
+        return timeoutMs;
+    }
 }
