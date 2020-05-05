@@ -16,4 +16,27 @@ public final class FileSystemComposite {
         String getName();
         long getSizeBytes();
     }
+
+    public static final class FileLeaf implements FileSystemNode {
+        private final String name;
+        private final long sizeBytes;
+
+        public FileLeaf(String name, long sizeBytes) {
+            if (sizeBytes < 0) {
+                throw new IllegalArgumentException("File size cannot be negative");
+            }
+            this.name = name;
+            this.sizeBytes = sizeBytes;
+        }
+
+        @Override
+        public String getName() {
+            return name;
+        }
+
+        @Override
+        public long getSizeBytes() {
+            return sizeBytes;
+        }
+    }
 }
