@@ -65,4 +65,28 @@ public final class SupportChain {
             return "BillingTeam resolved: " + ticket.getSummary();
         }
     }
+
+    public static final class TechnicalHandler extends SupportHandler {
+        @Override
+        protected boolean canHandle(SupportTicket ticket) {
+            return "technical".equalsIgnoreCase(ticket.getCategory()) && ticket.getSeverity() <= 3;
+        }
+
+        @Override
+        protected String process(SupportTicket ticket) {
+            return "TechSupport resolved: " + ticket.getSummary();
+        }
+    }
+
+    public static final class EscalationHandler extends SupportHandler {
+        @Override
+        protected boolean canHandle(SupportTicket ticket) {
+            return true;
+        }
+
+        @Override
+        protected String process(SupportTicket ticket) {
+            return "EscalationDesk took ownership: " + ticket.getSummary();
+        }
+    }
 }
