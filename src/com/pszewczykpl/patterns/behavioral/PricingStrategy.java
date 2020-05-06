@@ -34,4 +34,38 @@ public final class PricingStrategy {
             return subtotal * (1.0 - (percent / 100.0));
         }
     }
+
+    public static final class ThresholdDiscountStrategy implements DiscountStrategy {
+        private final double threshold;
+        private final double flatDiscount;
+
+        public ThresholdDiscountStrategy(double threshold, double flatDiscount) {
+            this.threshold = threshold;
+            this.flatDiscount = flatDiscount;
+        }
+
+        @Override
+        public double apply(double subtotal) {
+            if (subtotal >= threshold) {
+                return Math.max(0.0, subtotal - flatDiscount);
+            }
+            return subtotal;
+        }
+    }
+
+    public static final class OrderPricer {
+        private DiscountStrategy strategy;
+
+        public OrderPricer(DiscountStrategy strategy) {
+            this.strategy = strategy;
+        }
+
+        public void setStrategy(DiscountStrategy strategy) {
+            this.strategy = strategy;
+        }
+
+        public double calculateTotal(double subtotal) {
+            return Math.round(strategy.apply(subtotal) * 100.0) / 100.0;
+        }
+    }
 }
