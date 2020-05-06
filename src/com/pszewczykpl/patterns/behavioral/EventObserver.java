@@ -42,4 +42,17 @@ public final class EventObserver {
             }
         }
     }
+
+    public static final class AuditLogListener implements EventListener {
+        private final List<String> entries = new ArrayList<>();
+
+        @Override
+        public void onEvent(String topic, String payload) {
+            entries.add(topic + ":" + payload);
+        }
+
+        public List<String> getEntries() {
+            return Collections.unmodifiableList(entries);
+        }
+    }
 }
