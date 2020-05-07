@@ -39,4 +39,36 @@ public final class FileSystemComposite {
             return sizeBytes;
         }
     }
+
+    public static final class DirectoryComposite implements FileSystemNode {
+        private final String name;
+        private final List<FileSystemNode> children = new ArrayList<>();
+
+        public DirectoryComposite(String name) {
+            this.name = name;
+        }
+
+        public DirectoryComposite add(FileSystemNode node) {
+            children.add(node);
+            return this;
+        }
+
+        public List<FileSystemNode> getChildren() {
+            return Collections.unmodifiableList(children);
+        }
+
+        @Override
+        public String getName() {
+            return name;
+        }
+
+        @Override
+        public long getSizeBytes() {
+            long total = 0L;
+            for (FileSystemNode child : children) {
+                total += child.getSizeBytes();
+            }
+            return total;
+        }
+    }
 }
