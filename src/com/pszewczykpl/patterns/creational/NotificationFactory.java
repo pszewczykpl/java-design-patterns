@@ -40,4 +40,18 @@ public abstract class NotificationFactory {
         Notification notification = createNotification();
         return notification.send(recipient, message);
     }
+
+    public static final class EmailFactory extends NotificationFactory {
+        @Override
+        public Notification createNotification() {
+            return new EmailNotification();
+        }
+    }
+
+    public static final class SmsFactory extends NotificationFactory {
+        @Override
+        public Notification createNotification() {
+            return new SmsNotification();
+        }
+    }
 }
