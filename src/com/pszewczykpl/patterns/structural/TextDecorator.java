@@ -37,4 +37,29 @@ public final class TextDecorator {
             return wrapped.format(input).trim();
         }
     }
+
+    public static final class UppercaseDecorator extends FormatterDecorator {
+        public UppercaseDecorator(TextFormatter wrapped) {
+            super(wrapped);
+        }
+
+        @Override
+        public String format(String input) {
+            return wrapped.format(input).toUpperCase();
+        }
+    }
+
+    public static final class PrefixDecorator extends FormatterDecorator {
+        private final String prefix;
+
+        public PrefixDecorator(TextFormatter wrapped, String prefix) {
+            super(wrapped);
+            this.prefix = prefix;
+        }
+
+        @Override
+        public String format(String input) {
+            return prefix + wrapped.format(input);
+        }
+    }
 }
