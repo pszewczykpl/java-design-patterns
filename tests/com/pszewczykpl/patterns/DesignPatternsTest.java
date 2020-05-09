@@ -30,4 +30,15 @@ public final class DesignPatternsTest {
             throw new AssertionError(label + " - expected true");
         }
     }
+
+    private static void run(String name, Runnable test) {
+        try {
+            test.run();
+            passed++;
+            System.out.println("[PASS] " + name);
+        } catch (Throwable t) {
+            failed++;
+            System.out.println("[FAIL] " + name + ": " + t.getMessage());
+        }
+    }
 }
