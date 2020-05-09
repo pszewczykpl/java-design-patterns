@@ -24,4 +24,10 @@ public final class DesignPatternsTest {
             throw new AssertionError(label + " - expected: " + expected + ", actual: " + actual);
         }
     }
+
+    private static void assertTrue(boolean condition, String label) {
+        if (!condition) {
+            throw new AssertionError(label + " - expected true");
+        }
+    }
 }
